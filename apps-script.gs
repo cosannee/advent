@@ -26,9 +26,7 @@ const NOTIFY_EMAIL = ''; // например 'you@gmail.com'; пусто — б�
 const SPREADSHEET_ID = '';
 
 const TOTAL = 12;
-const PREORDER_PRICE = 17900;
-const PREORDER_UNTIL = new Date('2026-11-15T23:59:59+03:00');
-const REGULAR_PRICE = 19900;
+const PRICE = 16900;
 const PREPAY = 0.3;
 const NOT_COUNTED = ['Отменена', 'Лист ожидания'];
 
@@ -54,8 +52,7 @@ function doPost(e) {
 
   const qty = Math.min(Math.max(parseInt(p.qty, 10) || 1, 1), TOTAL);
   const now = new Date();
-  const pre = now <= PREORDER_UNTIL;
-  const price = pre ? PREORDER_PRICE : REGULAR_PRICE;
+  const price = PRICE;
   let values;
 
   const lock = LockService.getScriptLock();
@@ -68,7 +65,7 @@ function doPost(e) {
       qty: qty,
       price: price,
       sum: price * qty,
-      prepay: pre ? Math.round(price * qty * PREPAY) : '',
+      prepay: Math.round(price * qty * PREPAY),
       status: qty <= left ? 'Новая' : 'Лист ожидания',
     });
     sheet.appendRow(COLUMNS.map(([key]) => clean_(values[key])));
